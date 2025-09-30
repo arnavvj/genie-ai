@@ -1,0 +1,12 @@
+langchain==0.2.7
+langchain-community==0.2.7
+langchain-text-splitters==0.2.2
+chromadb==0.5.3
+sentence-transformers==3.0.1
+pydantic==1.10.15
+python-dotenv==1.0.1
+nltk==3.9.1
+pyyaml==6.0.2
+typer==0.12.3
+tqdm==4.66.4
+rich==13.7.1

@@ -1,0 +1,42 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Conda and virtual environments
+.venv/
+venv/
+env/
+.conda/
+.conda_env/
+conda-meta/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# Jupyter notebooks
+.ipynb_checkpoints/
+
+# Editor directories and files
+.vscode/
+.idea/
+*.swp
+
+# Environment variables
+.env
+.env.*
+
+# Logs and reports
+logs/
+*.log
+
+# Data artifacts
+data/processed/
+data/tmp/
+outputs/
+
+# OS files
+.DS_Store
+Thumbs.db

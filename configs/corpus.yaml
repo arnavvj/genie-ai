@@ -1,0 +1,10 @@
+default_corpus: architecture_governance
+corpora:
+  architecture_governance:
+    description: Sample corpus on enterprise architecture and AI governance
+    source_dir: data/raw
+    file_types: ['.md', '.txt']
+    metadata:
+      domain: enterprise_architecture
+      owner: demo
+      stage: phase1
