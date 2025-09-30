@@ -10,6 +10,10 @@ from typing import List, Optional
 os.environ['CHROMADB_DISABLE_TELEMETRY'] = '1'
 os.environ['ANONYMIZED_TELEMETRY'] = '0'
 
+from langchain.schema import Document
+from rich.console import Console
+from rich.table import Table
+
 from genie_ai.config import load_project_config
 from genie_ai.ingestion import CorpusIngestionPipeline
 from genie_ai.qa import ExtractiveQAPipeline
