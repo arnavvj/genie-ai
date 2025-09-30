@@ -2,8 +2,12 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 from pathlib import Path
 from typing import Iterable, Optional
+
+os.environ['CHROMADB_DISABLE_TELEMETRY'] = '1'
+os.environ['ANONYMIZED_TELEMETRY'] = '0'
 
 import typer
 from langchain.schema import Document

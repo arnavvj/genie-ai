@@ -1,14 +1,14 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 import argparse
 import json
 import logging
+import os
 from pathlib import Path
 from typing import List, Optional
 
-from langchain.schema import Document
-from rich.console import Console
-from rich.table import Table
+os.environ['CHROMADB_DISABLE_TELEMETRY'] = '1'
+os.environ['ANONYMIZED_TELEMETRY'] = '0'
 
 from genie_ai.config import load_project_config
 from genie_ai.ingestion import CorpusIngestionPipeline
@@ -160,3 +160,4 @@ def _load_chunks(persist_dir: Path) -> List[Document]:
 
 if __name__ == "__main__":
     main()
+
