@@ -1,17 +1,23 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import logging
+import os
 import shutil
 from pathlib import Path
 from typing import Iterable, Tuple
 
+from chromadb.config import Settings
 from langchain.schema import Document
-from langchain_community.embeddings import HuggingFaceEmbeddings
+from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_community.vectorstores import Chroma
+
+os.environ.setdefault("CHROMADB_DISABLE_TELEMETRY", "1")
+os.environ.setdefault("ANONYMIZED_TELEMETRY", "0")
 
 LOGGER = logging.getLogger(__name__)
 
 DEFAULT_EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
+CHROMA_SETTINGS = Settings(anonymized_telemetry=False)
 
 
 def build_chroma_index(
@@ -34,6 +40,7 @@ def build_chroma_index(
         collection_name=collection_name,
         persist_directory=str(persist_path),
         embedding_function=embedder,
+        client_settings=CHROMA_SETTINGS,
     )
 
     vector_store.add_documents(list(documents))
@@ -72,4 +79,5 @@ def load_chroma_index(
         collection_name=collection_name,
         persist_directory=str(persist_path),
         embedding_function=embedder,
+        client_settings=CHROMA_SETTINGS,
     )

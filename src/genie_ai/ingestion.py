@@ -61,6 +61,12 @@ class CorpusIngestionPipeline:
             add_start_index=True,
         )
         chunks = splitter.split_documents(documents)
+        for idx, chunk in enumerate(chunks):
+            chunk.metadata = dict(chunk.metadata)
+            chunk.metadata["chunk_id"] = idx
+            chunk.metadata.setdefault("chunk_size", len(chunk.page_content))
+            if "start_index" in chunk.metadata:
+                chunk.metadata.setdefault("chunk_start", chunk.metadata["start_index"])
         LOGGER.info("Generated %d chunks from %d source documents", len(chunks), len(documents))
         return chunks
 
